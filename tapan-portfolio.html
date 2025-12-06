@@ -1,0 +1,233 @@
+<!-- Personal_Portfolio.html
+     Single-file responsive portfolio (HTML + CSS + JS)
+     - Sections: Hero, About, Projects, Skills, Contact
+     - Contact form shows a submit popup and validates basic fields
+     - Mobile-friendly and simple to customize
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Portfolio — Tapan Kumar Sahu</title>
+  <meta name="description" content="Personal portfolio of Tapan Kumar Sahu" />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;color:#e6eef6;background:linear-gradient(180deg,#071028 0%,#081428 100%);-webkit-font-smoothing:antialiased}
+    .container{max-width:1000px;margin:40px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#021222;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center;margin-top:28px}
+    .card{background:var(--card);padding:22px;border-radius:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6);}
+    h1{margin:0;font-size:28px}
+    h2{margin:6px 0 14px 0;color:var(--accent)}
+    p{color:var(--muted);line-height:1.5}
+    .cta{display:flex;gap:10px;margin-top:14px}
+    .btn{background:var(--accent);color:#012323;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+    .btn.outline{background:transparent;color:var(--accent);border:1px solid rgba(6,182,212,0.15)}
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .avatar{width:220px;height:220px;border-radius:16px;background:linear-gradient(180deg,#0b2430,#092034);display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--accent);margin-bottom:14px}
+    .section{margin-top:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    ul.skills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+    ul.skills li{background:#06202a;padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    form .row{display:flex;gap:10px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#071223;color:#eaf6fb}
+    textarea{min-height:120px}
+    footer{margin-top:40px;padding:20px;text-align:center;color:var(--muted)}
+    /* popup */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);visibility:hidden;opacity:0;transition:all .18s}
+    .modal.show{visibility:visible;opacity:1}
+    .modal .panel{background:var(--card);padding:24px;border-radius:12px;min-width:280px;text-align:center}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .avatar{width:160px;height:160px}
+    }
+    @media (max-width:540px){
+      .grid-3{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start}
+      nav a{margin-left:8px}
+      .container{margin:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TK</div>
+        <div>
+          <div style="font-weight:800">Tapan Kumar Sahu</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend Developer · Designer</div>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>Hello, I'm <span style="color:var(--accent)">Tapan Kumar Sahu</span></h1>
+          <h2>Frontend Developer</h2>
+          <p>I build clean, modern websites and web apps. I love crafting accessible interfaces and learning new web technologies. I'm available for freelance and full-time roles.</p>
+
+          <div class="cta">
+            <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Contact Me</button>
+            <a href="#projects" class="btn outline">See Projects</a>
+          </div>
+
+          <div class="section" id="about">
+            <h3 style="margin:0">About Me</h3>
+            <p style="margin-top:8px">I am a passionate developer who focuses on creating intuitive user experiences. I work with HTML, CSS, and JavaScript, and I’m learning modern frameworks.</p>
+          </div>
+
+        </div>
+
+        <aside class="card profile">
+          <div class="avatar">TK</div>
+          <div style="font-weight:700">Tapan Kumar Sahu</div>
+          <div style="font-size:13px;color:var(--muted)">India · Open to work</div>
+          <div style="margin-top:12px;width:100%">
+            <div style="display:flex;gap:8px;justify-content:center">
+              <a class="btn outline" href="#contact">Hire</a>
+              <a class="btn outline" href="#projects">Portfolio</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="projects">
+        <h3>Projects</h3>
+        <div class="grid-3" style="margin-top:12px">
+          <article class="project">
+            <h4>Project One</h4>
+            <p class="muted">A landing page built with HTML & CSS. Focus on responsive layout.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px">Tech: HTML · CSS</p>
+          </article>
+
+          <article class="project">
+            <h4>Project Two</h4>
+            <p class="muted">A small web app using vanilla JavaScript for interactivity.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px">Tech: JavaScript</p>
+          </article>
+
+          <article class="project">
+            <h4>Project Three</h4>
+            <p class="muted">Portfolio website with contact form and animations.</p>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px">Tech: HTML · CSS · JS</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <h3>Skills</h3>
+        <ul class="skills" style="margin-top:12px">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Responsive Design</li>
+          <li>Git</li>
+          <li>Accessibility</li>
+        </ul>
+      </section>
+
+      <section class="section" id="contact">
+        <h3>Contact Me</h3>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 320px;gap:18px">
+          <div class="card">
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <div style="margin-bottom:12px">
+                <label for="name">Name</label>
+                <input id="name" name="name" required placeholder="Your name">
+              </div>
+              <div style="margin-bottom:12px">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com">
+              </div>
+              <div style="margin-bottom:12px">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+              </div>
+              <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button type="submit" class="btn">Send Message</button>
+                <button type="reset" class="btn outline">Reset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card" style="height:100%">
+            <h4>Quick Info</h4>
+            <p style="color:var(--muted)">Location: India</p>
+            <p style="color:var(--muted)">Email: <a href="mailto:tapusahu0001@gmail.com">tapusahu0001@gmail.com</a></p>
+<p style="color:var(--muted)">Mobile: 7008600764</p>
+            <p style="color:var(--muted)">Available for freelance and full-time roles.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="year"></span> Tapan Kumar Sahu · Built with ❤️
+    </footer>
+  </div>
+
+  <!-- Modal popup shown after submit -->
+  <div class="modal" id="modal">
+    <div class="panel">
+      <h3 id="modalTitle">Thanks!</h3>
+      <p id="modalMsg">Your message has been received. I'll reply soon.</p>
+      <div style="margin-top:12px">
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      // basic validation (browser enforces required/email), but we can show modal
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){
+        alert('Please fill all fields');
+        return;
+      }
+
+      // Here you would send the data to a server (fetch/axios). For demo we just show modal.
+      document.getElementById('modalTitle').textContent = 'Thanks, ' + (name.split(' ')[0] || name) + '!';
+      document.getElementById('modalMsg').textContent = 'I received your message: "' + message.slice(0,120) + '". I will reply to ' + email + ' soon.';
+      document.getElementById('modal').classList.add('show');
+
+      // Reset form after showing
+      document.getElementById('contactForm').reset();
+    }
+
+    function closeModal(){
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    // Close modal on ESC
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
